@@ -488,4 +488,35 @@ form.addEventListener("submit", (e) => {
     link: document.getElementById("post-link").value.trim(),
     text: document.getElementById("post-text").value.trim(),
     likes: 0,
- 
+    comments: []
+  };
+
+  posts.unshift(newPost);
+  savePosts();
+  form.reset();
+
+  tabs.forEach((t) => t.classList.remove("active"));
+  panels.forEach((p) => p.classList.remove("active"));
+  document.querySelector('.tab[data-tab="feed"]').classList.add("active");
+  document.getElementById("tab-feed").classList.add("active");
+  currentFilter = "all";
+  chips.forEach((c) => c.classList.toggle("active", c.dataset.filter === "all"));
+  renderFeed();
+});
+
+editProfileBtn.addEventListener("click", () => {
+  const name = prompt("Tu nombre o apodo musical:", profile.name);
+  if (name && name.trim()) profile.name = name.trim();
+
+  const track = prompt("Canción o álbum fijado del momento:", profile.track);
+  if (track && track.trim()) profile.track = track.trim();
+
+  const genres = prompt("Tus géneros favoritos:", profile.genres);
+  if (genres && genres.trim()) profile.genres = genres.trim();
+
+  saveProfile();
+  renderProfile();
+});
+
+renderProfile();
+renderFeed();
