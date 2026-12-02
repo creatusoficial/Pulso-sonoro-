@@ -3,12 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Pulso sonoro: comunidad musical para compartir reseñas, canciones, videos y recomendaciones."
+    />
     <title>Pulso sonoro</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <div class="app">
-      <header class="topbar">
+      <header class="app-header">
         <div>
           <h1>Pulso sonoro</h1>
           <p class="subtitle">Música, videos y reseñas de la comunidad</p>
@@ -17,10 +21,11 @@
       </header>
 
       <nav class="tabs">
-        <button class="tab active" data-tab="feed">Feed</button>
-        <button class="tab" data-tab="create">Publicar</button>
-        <button class="tab" data-tab="profile">Perfil</button>
+        <button type="button" class="tab active" data-tab="feed">Feed</button>
+        <button type="button" class="tab" data-tab="create">Publicar</button>
+        <button type="button" class="tab" data-tab="profile">Perfil</button>
       </nav>
+
       <section id="tab-feed" class="panel active">
         <div class="search-bar">
           <input
@@ -38,16 +43,7 @@
           <button type="button" class="chip" data-filter="song">Música</button>
           <button type="button" class="chip" data-filter="video">Videos</button>
         </div>
-        <div id="feed-list" class="feed-list"></div>
-      </section>
 
-      <section id="tab-feed" class="panel active">
-        <div class="filters">
-          <button class="chip active" data-filter="all">Todo</button>
-          <button class="chip" data-filter="review">Reseñas</button>
-          <button class="chip" data-filter="song">Música</button>
-          <button class="chip" data-filter="video">Videos</button>
-        </div>
         <div id="feed-list" class="feed-list"></div>
       </section>
 
