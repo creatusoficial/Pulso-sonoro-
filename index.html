@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulso sonoro</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div>
+          <h1>Pulso sonoro</h1>
+          <p class="subtitle">Música, videos y reseñas de la comunidad</p>
+        </div>
+        <span class="badge">MVP</span>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="feed">Feed</button>
+        <button class="tab" data-tab="create">Publicar</button>
+        <button class="tab" data-tab="profile">Perfil</button>
+      </nav>
+      <section id="tab-feed" class="panel active">
+        <div class="search-bar">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Buscar canción, artista o palabra..."
+          />
+          <button type="button" id="clear-search-btn" class="btn-mini" hidden>Limpiar</button>
+        </div>
+
+        <div class="filters">
+          <button type="button" class="chip active" data-filter="all">Todo</button>
+          <button type="button" class="chip" data-filter="review">Reseñas</button>
+          <button type="button" class="chip" data-filter="song">Música</button>
+          <button type="button" class="chip" data-filter="video">Videos</button>
+        </div>
+        <div id="feed-list" class="feed-list"></div>
+      </section>
+
+      <section id="tab-feed" class="panel active">
+        <div class="filters">
+          <button class="chip active" data-filter="all">Todo</button>
+          <button class="chip" data-filter="review">Reseñas</button>
+          <button class="chip" data-filter="song">Música</button>
+          <button class="chip" data-filter="video">Videos</button>
+        </div>
+        <div id="feed-list" class="feed-list"></div>
+      </section>
+
+      <section id="tab-create" class="panel">
+        <form id="post-form" class="card form-card">
+          <h2>Nueva publicación o reseña</h2>
+
+          <label>
+            Tipo
+            <select id="post-type">
+              <option value="review">Reseña</option>
+              <option value="song">Canción / Álbum</option>
+              <option value="video">Video</option>
+            </select>
+          </label>
+
+          <label>
+            Canción, álbum o video
+            <input id="post-title" type="text" placeholder="Ej: Cuando Pase el Temblor" required />
+          </label>
+
+          <label>
+            Artista o creador
+            <input id="post-artist" type="text" placeholder="Ej: Soda Stereo" required />
+          </label>
+
+          <label>
+            Puntaje (1 a 5 estrellas)
+            <select id="post-rating">
+              <option value="5">★★★★★ (5/5)</option>
+              <option value="4">★★★★☆ (4/5)</option>
+              <option value="3">★★★☆☆ (3/5)</option>
+              <option value="2">★★☆☆☆ (2/5)</option>
+              <option value="1">★☆☆☆☆ (1/5)</option>
+            </select>
+          </label>
+
+          <label>
+            Enlace de música o video (opcional)
+            <input id="post-link" type="url" placeholder="https://..." />
+          </label>
+
+          <label>
+            Tu reseña o comentario
+            <textarea id="post-text" rows="3" placeholder="Contá qué te pareció, qué parte te gustó o por qué lo recomendás..." required></textarea>
+          </label>
+
+          <button type="submit" class="btn-primary">Publicar en el feed</button>
+        </form>
+      </section>
+
+      <section id="tab-profile" class="panel">
+        <div class="card profile-card">
+          <div class="avatar">♪</div>
+          <h2 id="profile-name">Melómano/a</h2>
+          <p id="profile-bio" class="muted">Compartiendo reseñas, temas del momento y videos que valen la pena.</p>
+
+          <div class="profile-box">
+            <strong>Canción o álbum fijado:</strong>
+            <p id="profile-track">Aún sin fijar</p>
+          </div>
+
+          <div class="profile-box">
+            <strong>Géneros favoritos:</strong>
+            <p id="profile-genres">Pop, Rock, Indie</p>
+          </div>
+
+          <button id="edit-profile-btn" type="button" class="btn-secondary">Editar gustos</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
